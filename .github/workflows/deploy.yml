@@ -1,0 +1,49 @@
+name: Deploy AI Studio site to Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Unzip exact AI Studio export and build
+        run: |
+          set -e
+          mkdir -p app
+          unzip -o ./*.zip -d app
+          SRC=$(dirname "$(find app -name package.json | head -n 1)")
+          echo "Source: $SRC"
+          ls -la "$SRC"
+          cd "$SRC"
+          npm install --no-audit --no-fund
+          npm run build -- --base=/officialcre8kay/
+          find dist -type f \( -name '*.js' -o -name '*.html' -o -name '*.css' \) -exec sed -i 's|/src/assets/|/officialcre8kay/src/assets/|g' {} +
+          ls -R dist | head -n 100
+          echo "DIST=$GITHUB_WORKSPACE/$SRC/dist" >> "$GITHUB_ENV"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ env.DIST }}
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
