@@ -19,8 +19,6 @@ jobs:
         with:
           node-version: 22
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Unzip exact AI Studio export and build
         run: |
           set -e
@@ -30,7 +28,7 @@ jobs:
           echo "Source: $SRC"
           ls -la "$SRC"
           cd "$SRC"
-          npm install --no-audit --no-fund
+          npm install --no-audit --no-fund --legacy-peer-deps
           npm run build -- --base=/officialcre8kay/
           find dist -type f \( -name '*.js' -o -name '*.html' -o -name '*.css' \) -exec sed -i 's|/src/assets/|/officialcre8kay/src/assets/|g' {} +
           ls -R dist | head -n 100
