@@ -31,8 +31,9 @@ jobs:
           mkdir -p dist/assets/aistudio
           find "$GITHUB_WORKSPACE/app" "$GITHUB_WORKSPACE" -maxdepth 6 -type f -name '295169*.png' -exec cp -v {} dist/assets/aistudio/295169_0_l9re_2ad981a9.png \; || true
           find dist -type f \( -name '*.js' -o -name '*.html' -o -name '*.css' \) -exec sed -i 's|/assets/aistudio/|/officialcre8kay/assets/aistudio/|g' {} +
+          sed -i "s|.js\"|.js?v=$GITHUB_RUN_ID\"|g; s|.css\"|.css?v=$GITHUB_RUN_ID\"|g" dist/index.html
           grep -R -o '/officialcre8kay/assets/aistudio/[^\"]*' dist || true
-          ls -R dist
+          cat dist/index.html
           echo "DIST=$GITHUB_WORKSPACE/$SRC/dist" >> "$GITHUB_ENV"
       - uses: actions/upload-pages-artifact@v3
         with:
