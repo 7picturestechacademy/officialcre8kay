@@ -24,14 +24,16 @@ jobs:
           set -e
           mkdir -p app
           unzip -o ./*.zip -d app
+          find app -type f | sort
           SRC=$(dirname "$(find app -name package.json | head -n 1)")
           echo "Source: $SRC"
-          ls -la "$SRC"
           cd "$SRC"
           npm install --no-audit --no-fund --legacy-peer-deps
           npm run build -- --base=/officialcre8kay/
-          find dist -type f \( -name '*.js' -o -name '*.html' -o -name '*.css' \) -exec sed -i 's|/src/assets/|/officialcre8kay/src/assets/|g' {} +
-          ls -R dist | head -n 100
+          mkdir -p dist/assets/aistudio dist/src/assets
+          find "$GITHUB_WORKSPACE/app" "$GITHUB_WORKSPACE" -maxdepth 6 -type f -name '295169*.png' -exec cp -v {} dist/assets/aistudio/295169_0_19re_2ad981a9.png \; || true
+          find dist -type f \( -name '*.js' -o -name '*.html' -o -name '*.css' \) -exec sed -i -e 's|/src/assets/|/officialcre8kay/src/assets/|g' -e 's|"/assets/|"/officialcre8kay/assets/|g' -e "s|'/assets/|'\/officialcre8kay\/assets\/|g" {} +
+          ls -R dist
           echo "DIST=$GITHUB_WORKSPACE/$SRC/dist" >> "$GITHUB_ENV"
       - uses: actions/upload-pages-artifact@v3
         with:
