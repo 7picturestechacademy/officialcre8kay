@@ -38,3 +38,79 @@ if 'id="reviews"' not in s:
     s = s.replace('</body>', inject + '</body>', 1)
 open(p,'w', encoding='utf-8').write(s)
 print('Patched', p)
+
+
+# Auto-moving reviews slider (one review per slide)
+slider = '''<script id="reviews-auto-slide">
+(function(){
+function init(){
+var sec=document.getElementById('reviews');
+if(!sec||sec.dataset.sliderReady)return;
+var slides=Array.prototype.slice.call(sec.querySelectorAll('blockquote'));
+if(slides.length<2)return;
+sec.dataset.sliderReady='1';
+var view=document.createElement('div');
+view.setAttribute('aria-roledescription','carousel');
+view.setAttribute('aria-label','Reviews');
+view.style.cssText='overflow:hidden;border-radius:18px';
+var track=document.createElement('div');
+track.style.cssText='display:flex;transition:transform .65s ease;will-change:transform';
+slides[0].parentNode.insertBefore(view,slides[0]);
+view.appendChild(track);
+slides.forEach(function(slide,i){
+slide.style.cssText+=';flex:0 0 100%;margin:0;box-sizing:border-box';
+slide.setAttribute('aria-label','Review '+(i+1)+' of '+slides.length);
+track.appendChild(slide);
+});
+var controls=document.createElement('div');
+controls.style.cssText='display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px';
+var prev=document.createElement('button'),next=document.createElement('button'),dots=document.createElement('div');
+prev.textContent='\u2039';next.textContent='\u203a';
+prev.setAttribute('aria-label','Previous review');next.setAttribute('aria-label','Next review');
+[prev,next].forEach(function(b){b.type='button';b.style.cssText='width:42px;height:42px;border-radius:999px;border:1px solid #2a2a35;background:#15151d;color:#fff;font-size:26px;cursor:pointer;line-height:1';});
+dots.style.cssText='display:flex;gap:8px';
+var dotButtons=slides.map(function(_,i){
+var d=document.createElement('button');d.type='button';
+d.setAttribute('aria-label','Go to review '+(i+1));
+d.style.cssText='width:10px;height:10px;padding:0;border-radius:999px;border:0;background:#555;cursor:pointer';
+d.addEventListener('click',function(){go(i);restart();});
+dots.appendChild(d);return d;
+});
+controls.appendChild(prev);controls.appendChild(dots);controls.appendChild(next);
+view.parentNode.insertBefore(controls,view.nextSibling);
+var index=0,timer=null;
+function go(i){
+index=(i+slides.length)%slides.length;
+track.style.transform='translateX(-'+(index*100)+'%)';
+dotButtons.forEach(function(d,j){d.style.background=j===index?'#e11d2e':'#555';d.setAttribute('aria-current',j===index?'true':'false');});
+}
+function stop(){if(timer){clearInterval(timer);timer=null;}}
+function start(){
+stop();
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+timer=setInterval(function(){go(index+1);},4000);
+}
+function restart(){start();}
+prev.addEventListener('click',function(){go(index-1);restart();});
+next.addEventListener('click',function(){go(index+1);restart();});
+sec.addEventListener('mouseenter',stop);
+sec.addEventListener('mouseleave',start);
+sec.addEventListener('focusin',stop);
+sec.addEventListener('focusout',start);
+var touchX=null;
+view.addEventListener('touchstart',function(e){touchX=e.touches[0].clientX;stop();},{passive:true});
+view.addEventListener('touchend',function(e){
+if(touchX!==null){var dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>40)go(index+(dx<0?1:-1));touchX=null;}
+start();
+},{passive:true});
+go(0);start();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+var tries=0,wait=setInterval(function(){init();if(++tries>24||document.querySelector('#reviews[data-slider-ready]'))clearInterval(wait);},500);
+})();
+</script>'''
+s = open(p, encoding='utf-8').read()
+if 'reviews-auto-slide' not in s:
+    s = s.replace('</body>', slider + '</body>', 1)
+    open(p, 'w', encoding='utf-8').write(s)
+    print('Added auto-moving reviews slider to', p)
