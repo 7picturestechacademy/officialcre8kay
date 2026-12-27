@@ -7,26 +7,27 @@ inject = '''
 <div style="max-width:920px;margin:0 auto">
 <p style="color:#e11d2e;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:13px">OfficialCre8kay — CKM</p>
 <h2 style="font-size:44px;line-height:1.1;margin:12px 0 28px">Reviews</h2>
-<blockquote style="margin:0;background:#15151d;border:1px solid #2a2a35;border-left:5px solid #e11d2e;border-radius:18px;padding:32px;font-size:21px;line-height:1.65">I've attended Chinemerem Kingsley's class, and it was truly impactful and worth my time. I'm glad I joined, and I'd recommend it to anyone who wants to learn from him. Thank you, and keep up the good work! — Emmanuel Atiba, CEO Limelight Innovative Solutions Ltd.</blockquote>
+<blockquote style="margin:0;background:#15151d;border:1px solid #2a2a35;border-left:5px solid #e11d2e;border-radius:18px;padding:32px;font-size:21px;line-height:1.65">I started with zero knowledge and confidence in social media, technology, and even AI. Today, I'm amazed at how much I've grown! All thanks to my resilient coach, Kingsley, for his patience, dedication, and willingness to hold my hands through the learning process. From knowing almost nothing to confidently developing mid-level tech skills, building brands online, creating engaging AI-generated video ads, and discovering exciting ways to make money online while having fun! This journey has been an eye-opener, and I'm only getting started. Thank you, Coach Kingsley, for believing in the process and helping me discover what I can do! — Mrs Francis Omowunmi</blockquote>
+<blockquote style="margin:24px 0 0;background:#15151d;border:1px solid #2a2a35;border-left:5px solid #e11d2e;border-radius:18px;padding:32px;font-size:21px;line-height:1.65">I've attended Chinemerem Kingsley's class, and it was truly impactful and worth my time. I'm glad I joined, and I'd recommend it to anyone who wants to learn from him. Thank you, and keep up the good work! — Emmanuel Atiba, CEO Limelight Innovative Solutions Ltd.</blockquote>
 <blockquote style="margin:24px 0 0;background:#15151d;border:1px solid #2a2a35;border-left:5px solid #e11d2e;border-radius:18px;padding:32px;font-size:21px;line-height:1.65">Attending Chinemerem Kingsley's class was truly an enriching and worthwhile experience. The knowledge, insights, and value I gained made every moment worthwhile. I'm genuinely glad I took the opportunity to be part of the class. I highly recommend his teachings to anyone eager to learn, grow, and gain valuable knowledge. Keep inspiring, keep impacting lives, and keep up the excellent work! Thank you, Chinemerem Kingsley. — Nzube Maduakor, CEO, Cl-stiches</blockquote></div></section>
 <script>
 (function(){
-var pairs=[['Founder of 7Pictures Tech Academy','OfficialCre8kay — CKM'],['Founder & CEO of 7Pictures Tech Academy','OfficialCre8kay — CKM'],['Founder and CEO of 7Pictures Tech Academy','OfficialCre8kay — CKM'],['7Pictures Tech Academy','OfficialCre8kay — CKM Training'],['7Pictures','OfficialCre8kay'],['\u00a9 2026 Chinemerem Kingsley Maduakor','\u00a9 2026 OfficialCre8kay — CKM, Chinemerem Kingsley Maduakor']];
+var pairs=[['Founder of 7Pictures Tech Academy','OfficialCre8kay — CKM'],['Founder & CEO of 7Pictures Tech Academy','OfficialCre8kay — CKM'],['Founder and CEO of 7Pictures Tech Academy','OfficialCre8kay — CKM'],['7Pictures Tech Academy','OfficialCre8kay — CKM Training'],['7Pictures','OfficialCre8kay — CKM'],['\u00a9 2026 Chinemerem Kingsley Maduakor','\u00a9 2026 OfficialCre8kay — CKM, Chinemerem Kingsley Maduakor']];
 function apply(){
- document.title='OfficialCre8kay — CKM | Chinemerem Kingsley Maduakor';
- var sec=document.getElementById('reviews'), foot=document.querySelector('footer');
- if(sec&&foot&&sec.nextElementSibling!==foot){foot.parentNode.insertBefore(sec,foot);}
- var nav=document.querySelector('header nav, nav');
- if(nav&&!nav.querySelector('a[href="#reviews"]')){var a=document.createElement('a');a.href='#reviews';a.textContent='Reviews';a.style.cssText='margin-left:18px;font-weight:600';nav.appendChild(a);}
- var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
- while(n=w.nextNode()){
-  if(sec&&sec.contains(n)) continue;
-  var t=n.nodeValue,o=t;
-  pairs.forEach(function(pr){t=t.split(pr[0]).join(pr[1]);});
-  if(t.indexOf('Lagos & Owerri, Nigeria')>-1&&t.indexOf('OfficialCre8kay — CKM \u00b7 Lagos')<0){t=t.replace('Lagos & Owerri, Nigeria','OfficialCre8kay — CKM \u00b7 Lagos & Owerri, Nigeria');}
-  t=t.replace(/(?<![A-Za-z0-9@])cre8kay(?![A-Za-z0-9])/g,'OfficialCre8kay');
-  if(t!==o)n.nodeValue=t;
- }
+document.title='OfficialCre8kay — CKM | Chinemerem Kingsley Maduakor';
+var sec=document.getElementById('reviews'), foot=document.querySelector('footer');
+if(sec&&foot&&sec.nextElementSibling!==foot){foot.parentNode.insertBefore(sec,foot);}
+var nav=document.querySelector('header nav, nav');
+if(nav&&!nav.querySelector('a[href="#reviews"]')){var a=document.createElement('a');a.href='#reviews';a.textContent='Reviews';a.style.cssText='margin-left:18px;font-weight:600';nav.appendChild(a);}
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){
+if(sec&&sec.contains(n)) continue;
+var t=n.nodeValue,o=t;
+pairs.forEach(function(pr){t=t.split(pr[0]).join(pr[1]);});
+if(t.indexOf('Lagos & Owerri, Nigeria')>-1&&t.indexOf('OfficialCre8kay — CKM \u00b7 Lagos')<0){t=t.replace('Lagos & Owerri, Nigeria','OfficialCre8kay — CKM \u00b7 Lagos & Owerri, Nigeria');}
+t=t.replace(/(?<![A-Za-z0-9@])cre8kay(?![A-Za-z0-9])/g,'OfficialCre8kay');
+if(t!==o)n.nodeValue=t;
+}
 }
 var i=0,timer=setInterval(function(){apply();if(++i>24)clearInterval(timer);},500);
 window.addEventListener('load',apply);
@@ -35,5 +36,5 @@ window.addEventListener('load',apply);
 '''
 if 'id="reviews"' not in s:
     s = s.replace('</body>', inject + '</body>', 1)
-open(p, 'w', encoding='utf-8').write(s)
+open(p,'w', encoding='utf-8').write(s)
 print('Patched', p)
